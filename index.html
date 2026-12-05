@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowDesk | Personal Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h2>FlowDesk</h2>
+                <small>Personal workspace</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <button class="nav-link active" data-view="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+            <button class="nav-link" data-view="finance">
+                <span>◈</span> Finance
+            </button>
+            <button class="nav-link" data-view="tasks">
+                <span>✓</span> Tasks
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">U</div>
+                <div>
+                    <strong>My Workspace</strong>
+                    <small>Personal account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p id="page-subtitle">Your personal overview at a glance.</p>
+            </div>
+            <div class="topbar-right">
+                <span id="current-date"></span>
+                <button class="primary-btn" id="quick-add-btn">+ Quick Add</button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="view active" id="dashboard-view">
+
+            <div class="welcome">
+                <div>
+                    <h2>Welcome to FlowDesk</h2>
+                    <p>Keep your finances organized and your priorities on track.</p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Balance</span>
+                        <span class="stat-icon purple">◈</span>
+                    </div>
+                    <h2 id="dash-balance">KSh 0.00</h2>
+                    <small>Income minus expenses</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Monthly Income</span>
+                        <span class="stat-icon green">↗</span>
+                    </div>
+                    <h2 id="dash-income">KSh 0.00</h2>
+                    <small>This month</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Monthly Expenses</span>
+                        <span class="stat-icon orange">↘</span>
+                    </div>
+                    <h2 id="dash-expenses">KSh 0.00</h2>
+                    <small>This month</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Tasks</span>
+                        <span class="stat-icon blue">✓</span>
+                    </div>
+                    <h2 id="dash-pending">0</h2>
+                    <small>Tasks awaiting completion</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Monthly Spending</h3>
+                            <p>Your expenses over the last six months</p>
+                        </div>
+                    </div>
+                    <div class="chart" id="spending-chart"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Task Progress</h3>
+                            <p>Your current productivity</p>
+                        </div>
+                    </div>
+                    <div class="progress-area">
+                        <div class="progress-circle" id="progress-circle">
+                            <div>
+                                <strong id="progress-percent">0%</strong>
+                                <small>Completed</small>
+                            </div>
+                        </div>
+                        <div class="progress-details">
+                            <p><span class="dot green-dot"></span> Completed <strong id="completed-count">0</strong></p>
+                            <p><span class="dot blue-dot"></span> Pending <strong id="pending-count">0</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid lower-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Transactions</h3>
+                            <p>Your latest financial activity</p>
+                        </div>
+                        <button class="text-btn" data-go="finance">View all</button>
+                    </div>
+                    <div id="recent-transactions"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Upcoming Tasks</h3>
+                            <p>What needs your attention</p>
+                        </div>
+                        <button class="text-btn" data-go="tasks">View all</button>
+                    </div>
+                    <div id="upcoming-tasks"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINANCE -->
+        <section class="view" id="finance-view">
+
+            <div class="stats-grid finance-stats">
+                <div class="stat-card">
+                    <span class="muted">Available Balance</span>
+                    <h2 id="finance-balance">KSh 0.00</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="muted">Total Income</span>
+                    <h2 class="positive" id="finance-income">KSh 0.00</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="muted">Total Expenses</span>
+                    <h2 class="negative" id="finance-expenses">KSh 0.00</h2>
+                </div>
+            </div>
+
+            <div class="finance-layout">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Add Transaction</h3>
+                            <p>Record your income or expenses.</p>
+                        </div>
+                    </div>
+
+                    <form id="transaction-form">
+                        <label>Transaction Type</label>
+                        <div class="type-selector">
+                            <label class="type-option">
+                                <input type="radio" name="type" value="income" checked>
+                                <span>Income</span>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="type" value="expense">
+                                <span>Expense</span>
+                            </label>
+                        </div>
+
+                        <label for="transaction-description">Description</label>
+                        <input id="transaction-description" type="text" placeholder="e.g. Salary, groceries" required>
+
+                        <label for="transaction-amount">Amount (KSh)</label>
+                        <input id="transaction-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+
+                        <label for="transaction-category">Category</label>
+                        <select id="transaction-category" required>
+                            <option value="Salary">Salary</option>
+                            <option value="Business">Business</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Education">Education</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="transaction-date">Date</label>
+                        <input id="transaction-date" type="date" required>
+
+                        <button class="primary-btn full-btn" type="submit">Save Transaction</button>
+                    </form>
+                </div>
+
+                <div class="panel budget-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Monthly Budget</h3>
+                            <p>Set a spending limit for the month.</p>
+                        </div>
+                    </div>
+
+                    <label for="budget-amount">Monthly spending limit (KSh)</label>
+                    <input id="budget-amount" type="number" min="0" step="0.01" placeholder="Enter your budget">
+
+                    <button class="secondary-btn full-btn" id="save-budget">Save Budget</button>
+
+                    <div class="budget-summary">
+                        <div>
+                            <span>Spent this month</span>
+                            <strong id="budget-spent">KSh 0.00</strong>
+                        </div>
+                        <div>
+                            <span>Remaining budget</span>
+                            <strong id="budget-remaining">KSh 0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="budget-track">
+                        <div id="budget-progress"></div>
+                    </div>
+                    <small id="budget-message">Set a budget to start tracking your spending.</small>
+                </div>
+            </div>
+
+            <div class="panel transaction-panel">
+                <div class="panel-heading transaction-heading">
+                    <div>
+                        <h3>Transaction History</h3>
+                        <p>Review and manage your records.</p>
+                    </div>
+                    <input class="search-input" id="transaction-search" type="search" placeholder="Search transactions...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASKS -->
+        <section class="view" id="tasks-view">
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="muted">Total Tasks</span>
+                    <h2 id="task-total">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="muted">Completed</span>
+                    <h2 class="positive" id="task-completed">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="muted">Pending</span>
+                    <h2 id="task-pending">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="muted">Overdue</span>
+                    <h2 class="negative" id="task-overdue">0</h2>
+                </div>
+            </div>
+
+            <div class="task-layout">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Create a Task</h3>
+                            <p>Plan what you need to accomplish.</p>
+                        </div>
+                    </div>
+
+                    <form id="task-form">
+                        <label for="task-title">Task Title</label>
+                        <input id="task-title" type="text" placeholder="What needs to be done?" required>
+
+                        <label for="task-notes">Notes</label>
+                        <textarea id="task-notes" rows="3" placeholder="Add more details (optional)"></textarea>
+
+                        <label for="task-date">Due Date</label>
+                        <input id="task-date" type="date">
+
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+
+                        <label for="task-project">Project / Category</label>
+                        <select id="task-project">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Business">Business</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <button class="primary-btn full-btn" type="submit">Create Task</button>
+                    </form>
+                </div>
+
+                <div class="panel task-list-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>My Tasks</h3>
+                            <p>Manage your daily activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="task-controls">
+                        <input class="search-input" id="task-search" type="search" placeholder="Search tasks...">
+                        <select id="task-filter">
+                            <option value="all">All Tasks</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="today">Due Today</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                    </div>
+
+                    <div id="task-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            FlowDesk Personal Workspace <span>•</span> Your data stays in this browser
+        </footer>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
